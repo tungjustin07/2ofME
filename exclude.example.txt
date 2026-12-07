@@ -1,0 +1,10 @@
+# Never copied to your CRM, on any channel. Wins over everything.
+# One per line: someone@example.com, @example.com (a whole domain), or a contact name.
+# A chat or thread with anyone here stays home, 1:1 or group.
+
+# Family
+Jane Doe
+Mom
+
+# Your own other devices, as they appear in Contacts
+My iPad

@@ -1,0 +1,30 @@
+# Your private lists (copy the *.example.txt files to start)
+exclude.txt
+work_contacts_extra.txt
+my_addresses.txt
+sensitive_words.txt
+Connections.csv
+linkedin_names.json
+
+# Everything Sieve writes about your data
+*.tsv
+*_report.txt
+*_matches.txt
+*_state.json
+*_cache.json
+*_map.json
+*_validated.json
+*_sent.json
+address_names.json
+recordings*.json
+chats.json
+upload.json
+*_result.json
+people.jsonl
+briefs.jsonl
+*.mbox
+*.log
+
+__pycache__/
+.claude/
+.env

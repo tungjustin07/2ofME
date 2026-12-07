@@ -1,0 +1,2 @@
+# One word or name per line: any single message mentioning it is dropped (the rest of the chat still goes).
+partnername

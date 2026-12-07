@@ -1,0 +1,3 @@
+# Your own addresses that your mail doesn't reveal (e.g. a work account that only shows up on calendar invites).
+# Treated as you everywhere: never a contact, never sent to your CRM.
+you@work.example.com

@@ -1,0 +1,5 @@
+# Work contacts to approve that aren't in your CRM yet. One per line:
+#   someone@company.com     one address
+#   @company.com            everyone at that domain
+#   First Last              by name (nicknames like Rob/Robert match)
+# Unknown people land in review_queue.tsv; move the ones you want here.
