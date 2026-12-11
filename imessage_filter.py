@@ -7,7 +7,7 @@ already in 2 of Me (or, with --linkedin, on the LinkedIn name list).
 Message rules: drop any message that looks like a code, credential, ID or
 account number, or mentions health, money transfers or legal matters.
 
-Usage: imessage_filter.py <dir with chats.json> [--linkedin]   -> writes upload.json + filter_report.txt
+Usage: imessage_filter.py <dir with chats.json> [--linkedin] [--since YYYY-MM-DD]   -> writes upload.json + filter_report.txt
 """
 import json, os, re, sys
 
@@ -90,6 +90,12 @@ def main():
     d = sys.argv[1]
     use_linkedin = "--linkedin" in sys.argv
     chats = json.load(open(os.path.join(d, "chats.json")))
+    # daily runs: only messages on or after this date; 2 of Me skips ones it already has
+    since = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv else ""
+    if since:
+        for ch in chats:
+            ch["messages"] = [m for m in ch["messages"] if m["at"][:10] >= since]
+        chats = [ch for ch in chats if ch["messages"]]
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from gmail_work_copy import TwoOfMe, excluded
     out = excluded()  # family + exclude.txt, the same list email and calendar use
