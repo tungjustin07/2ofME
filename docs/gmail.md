@@ -40,7 +40,15 @@ mv ~/Downloads/client_secret_*.json ~/.config/sieve/google_client.json
 
 If you have older `client_secret_*.json` files in Downloads, move the new one by its full name instead.
 
-> The app stays in "Testing" mode, which is fine for personal use. Google will warn that it "hasn't verified this app". That's expected for an app only you use: click **Continue**. In Testing mode Google expires the sign-in after 7 days, so you'll redo step 3 about weekly. When it's due, a run stops with `invalid_grant`.
+> New projects start in "Testing" mode. In Testing, Google expires the sign-in 7 days after you grant it, so you'd redo step 3 every week. When it's due, a run stops with `invalid_grant`.
+>
+> To stop the weekly sign-in, publish the app (optional, about 5 minutes):
+>
+> 1. **Google Auth Platform → Branding**: fill in the app name, support email and developer contact. Publishing also needs a home page and a privacy policy link. Your fork's GitHub page and its `docs/security.md` work. Add `github.com` under **Authorized domains**. Leave the logo empty: a logo needs brand verification.
+> 2. **Google Auth Platform → Audience → Publish app**.
+> 3. Redo step 3 for both accounts. Sign-ins made while the app was in Testing still expire after 7 days.
+>
+> You don't need Google's verification for an app only you use. Google allows apps with fewer than 100 users to skip it, so the sign-in shows a "Google hasn't verified this app" warning: click through it. Sieve asks for the same access either way. Google's docs tie the 7-day expiry to Testing only, so a published sign-in should last until you revoke it, change your Google password or leave it unused for 6 months. Revoke it any time at myaccount.google.com/connections.
 
 ## Step 3. Sign in both accounts
 
@@ -116,7 +124,7 @@ To keep it current, run the same command daily. Use a recent `--since` so it onl
 | `You signed in as X, not Y` | You picked the wrong account in the browser | Run the sign-in again and pick the right one |
 | `Google didn't grant ...` | A box on the permissions screen was unticked | Run the sign-in again and tick everything |
 | `isn't signed in for read access` | No saved sign-in for that account | Run step 3 |
-| `Google said 400 ... invalid_grant` | The sign-in expired (7 days in Testing mode) or was removed | Run step 3 again |
+| `Google said 400 ... invalid_grant` | The sign-in expired (7 days in Testing mode, or your Google password changed) or was removed | Run step 3 again. To stop the weekly expiry, publish the app (see step 2) |
 | "Access blocked: sieve has not completed the Google verification process" | That address isn't a test user | Add it under OAuth consent screen → Test users |
 | A thread you expected isn't in the report | Nobody on it is a known contact, or it looked automated | Check `review_queue.tsv`; add the person to `work_contacts_extra.txt` |
 | A message is missing from a copied thread | It tripped a sensitive pattern | Expected. The pattern list is in `imessage_filter.py` |
